@@ -1,0 +1,19 @@
+# Created by venv; see https://docs.python.org/3/library/venv.html
+
+# virtualenv
+venv/
+.venv/
+env/
+ENV/
+Lib/
+Scripts/
+Include/
+pyvenv.cfg
+
+# python
+__pycache__/
+*.pyc
+
+# django
+media/
+staticfiles/

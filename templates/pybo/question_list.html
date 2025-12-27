@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load pybo_filter %}
+{% block content %}
+  <div class="container my-3">
+    <table class="table">
+      <thead>
+        <tr class="table-dark">
+          <th>번호</th>
+          <th>제목</th>
+          <th>작성일시</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if question_list %}
+          {% for question in question_list %}
+            <tr>
+              <td>
+                {# 게시글 번호 = 전체건수 - 시작인덱스 - 현재인덱스 + 1 #}
+                {{ question_list.paginator.count|sub:question_list.start_index|sub:forloop.counter0|add:1 }}
+              </td>
+              <td>
+                <a href="{% url 'pybo:detail' question.id %}">{{ question.subject }}</a>
+                {% if question.answer_set.count > 0 %}
+                  <span class="text-danger small mx-2">[{{ question.answer_set.count }}]</span>
+                {% endif %}
+              </td>
+              <td>{{ question.create_date }}</td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="3">질문이 없습니다.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+    <!-- 페이징처리 시작 -->
+    <ul class="pagination justify-content-center">
+      {# « 처음 #}
+      {% if question_list.number > 1 %}
+        <li class="page-item">
+          <a class="page-link"
+             href="?{% if base_qs %} {{ base_qs }}& {% endif %}page=1">«</a>
+        </li>
+      {% else %}
+        <li class="page-item disabled">
+          <a class="page-link" href="#" tabindex="-1" aria-disabled="true">«</a>
+        </li>
+      {% endif %}
+      {# ‹ 이전 #}
+      {% if question_list.has_previous %}
+        <li class="page-item">
+          <a class="page-link"
+             href="?{% if base_qs %} {{ base_qs }}& {% endif %}page={{ question_list.previous_page_number }}">‹</a>
+        </li>
+      {% else %}
+        <li class="page-item disabled">
+          <a class="page-link" href="#" tabindex="-1" aria-disabled="true">‹</a>
+        </li>
+      {% endif %}
+      {# 페이지 번호 5개(처음/끝 보정된 start_page~end_page) #}
+      {% for page_number in question_list.paginator.page_range %}
+        {% if page_number >= start_page and page_number <= end_page %}
+          {% if page_number == question_list.number %}
+            <li class="page-item active" aria-current="page">
+              <a class="page-link"
+                 href="?{% if base_qs %} {{ base_qs }}& {% endif %}page={{ page_number }}">{{ page_number }}</a>
+            </li>
+          {% else %}
+            <li class="page-item">
+              <a class="page-link"
+                 href="?{% if base_qs %} {{ base_qs }}& {% endif %}page={{ page_number }}">{{ page_number }}</a>
+            </li>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+      {# 다음 › #}
+      {% if question_list.has_next %}
+        <li class="page-item">
+          <a class="page-link"
+             href="?{% if base_qs %} {{ base_qs }}& {% endif %}page={{ question_list.next_page_number }}">›</a>
+        </li>
+      {% else %}
+        <li class="page-item disabled">
+          <a class="page-link" href="#" tabindex="-1" aria-disabled="true">›</a>
+        </li>
+      {% endif %}
+      {# 마지막 » #}
+      {% if question_list.number < question_list.paginator.num_pages %}
+        <li class="page-item">
+          <a class="page-link"
+             href="?{% if base_qs %} {{ base_qs }}& {% endif %}page={{ question_list.paginator.num_pages }}">»</a>
+        </li>
+      {% else %}
+        <li class="page-item disabled">
+          <a class="page-link" href="#" tabindex="-1" aria-disabled="true">»</a>
+        </li>
+      {% endif %}
+    </ul>
+    <!-- 페이징처리 끝 -->
+    <a href="{% url 'pybo:question_create' %}" class="btn btn-primary">질문 등록하기</a>
+  </div>
+{% endblock content %}
