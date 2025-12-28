@@ -1,5 +1,4 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -7,21 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hello, pybo!</title>
     <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" />
     <!-- static css -->
     <link rel="stylesheet" href="{% static 'style.css' %}" />
   </head>
   <body>
     <!-- 네비게이션 바 -->
-    {% include 'navbar.html' %}
-
+    {% include "navbar.html" %}
     <!-- 기본 템플릿 안에 삽입될 내용 Start -->
     {% block content %}
-
-    {% endblock %}
+    {% endblock content %}
     <!-- 기본 템플릿 안에 삽입될 내용 End -->
-
     <!-- Bootstrap JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.min.js"></script>
+    <!-- script -->
+    {% block script %}
+    {% endblock script %}
   </body>
 </html>

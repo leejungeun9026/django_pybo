@@ -80,7 +80,7 @@ DATABASES = {
         "NAME": "pybodb",
         "USER": "leejungeun",
         "PASSWORD": "1234",
-        "HOST": "localhost",
+        "HOST": "127.0.0.1",
         "PORT": 3306,
         "OPTIONS": {
             "charset": "utf8",
@@ -127,3 +127,6 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+
+# Login Success URL
+LOGIN_REDIRECT_URL = '/'

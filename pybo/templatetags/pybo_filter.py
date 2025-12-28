@@ -1,4 +1,6 @@
+import markdown
 from django import template
+from django.utils.safestring import mark_safe
 
 register = template.Library()
 
@@ -11,3 +13,12 @@ register = template.Library()
 def sub(value, arg) :
   return value - arg
 
+
+# 문자열을 HTML로 변환하는 함수 생성
+# markdown 모듈과 mark_safe함수를 이용함
+# nl2br : 줄바꿈을 <br>로 변경함
+# fenced_code : 마크다운 소스코드 표현
+@register.filter
+def mark(value):
+  extensions = ["nl2br", "fenced_code"]
+  return mark_safe(markdown.markdown(value, extensions=extensions))
